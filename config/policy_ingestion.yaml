@@ -1,0 +1,48 @@
+async_config:
+  queue_size: 10
+  semaphore: 1
+ingestion:
+  sources:
+    reviewed_policies:
+      type: LocalStorage
+      directory_path: ./policies/reviewed
+      file_extensions: [".json"]
+      include_subdirectories: false
+      batch_size: 1
+parser:
+  batch_size: 1
+  max_workers: 1
+  enable_partitioning: false
+  normalize: null
+  contextual_embedding: null
+chunking:
+  batch_size: 1
+  max_workers: 1
+  strategies:
+    text:
+      type: recursive
+      chunk_size: 800
+      chunk_overlap: 100
+      embeddings: {}
+      semantic_config: {}
+      separators: ["\n\n", "\n", " ", ""]
+    table:
+      type: table
+      max_rows_per_chunk: 10
+    image: null
+indexer:
+  embeddings: {}
+  vector_store: policy_database
+  batch_size: 8
+  vector_precision: float32
+logging:
+  level: WARNING
+  console_logging: true
+  file_logging: false
+databases:
+  policy_database:
+    dsn: RECONCILE_DB_DSN
+    user: RECONCILE_DB_USER
+    password: RECONCILE_DB_PASSWORD
+    secret_store: env_var
+    embeddings_table_name: RA_POLICY_EMBEDDINGS

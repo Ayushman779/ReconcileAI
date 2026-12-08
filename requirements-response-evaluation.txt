@@ -1,0 +1,4 @@
+jishnu==26.8.1
+pydantic==2.13.4
+spacy==3.8.11
+click==8.3.3

@@ -1,0 +1,22 @@
+{
+  "policy_id": "DATA-001",
+  "version": "1.0",
+  "title": "Missing references and currency safeguards",
+  "sections": [
+    {
+      "section_id": "1",
+      "heading": "Missing or ambiguous references",
+      "text": "For this synthetic demo, a settled payment with a missing or unknown invoice reference remains unallocated and needs review. If more than one invoice matches the exact reference, customer and currency, mark the reference ambiguous and do not choose an invoice. Keep those actual payments in received and unallocated cash totals."
+    },
+    {
+      "section_id": "2",
+      "heading": "Customer and currency boundaries",
+      "text": "For this synthetic demo, never allocate a payment across customers or currencies. A matching reference with the wrong customer or currency needs review. Keep every currency separate in all totals; this corpus applies only to INR and supplies no foreign-exchange rate or conversion rule."
+    },
+    {
+      "section_id": "3",
+      "heading": "Evidence and limitations",
+      "text": "Use stable invoice, payment and refund IDs and cite the applicable reviewed policy section. Missing scope, missing evidence or an inapplicable policy must be stated as a limitation. These authored synthetic rules do not replace real policy approval, a finance review or transaction authorization."
+    }
+  ]
+}

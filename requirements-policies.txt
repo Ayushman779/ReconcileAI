@@ -1,0 +1,5 @@
+# Step 3 additions; Agent SDK requirements remain in requirements-agent.txt.
+iat-rag-ingestion-sdk==3.0.6
+iat-rag-retrieval-sdk==1.1.22
+# Keep the Common version already resolved and verified with Agent SDK 2.6.3.
+iat-common-sdk==1.7.4

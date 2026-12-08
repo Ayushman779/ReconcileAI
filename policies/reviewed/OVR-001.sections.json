@@ -1,0 +1,22 @@
+{
+  "policy_id": "OVR-001",
+  "version": "1.0",
+  "title": "Overpayments and refund review",
+  "sections": [
+    {
+      "section_id": "1",
+      "heading": "Excess amount",
+      "text": "For this synthetic demo, an invoice is overpaid when its allocated settled payments less accepted linked refunds exceed the invoice amount. Report the exact excess from the deterministic receipt. Retain distinct potential-duplicate transactions in that calculation until their actual disposition is established."
+    },
+    {
+      "section_id": "2",
+      "heading": "Existing refund records",
+      "text": "For this synthetic demo, an accepted settled refund must reference a known payment, use the same currency, occur on or after that payment and keep cumulative refunds within the payment amount. Deduplicate an identical replayed refund ID once. A refund reduces net received; it does not automatically cancel an invoice obligation."
+    },
+    {
+      "section_id": "3",
+      "heading": "Draft recommendation only",
+      "text": "For this synthetic demo, an excess balance may be referred for refund or credit review with the supporting receipt and policy section. No refund eligibility, authority, approval or execution is established by this example. The assistant prepares a review recommendation only; no payment, refund or accounting action is performed."
+    }
+  ]
+}

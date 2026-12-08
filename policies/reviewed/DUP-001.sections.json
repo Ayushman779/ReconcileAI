@@ -1,0 +1,22 @@
+{
+  "policy_id": "DUP-001",
+  "version": "1.0",
+  "title": "Payment replays and potential duplicates",
+  "sections": [
+    {
+      "section_id": "1",
+      "heading": "Replayed record IDs",
+      "text": "For this synthetic demo, an identical payment record repeated under the same payment ID is a replay. Count that payment once and record a replay information flag. If the same payment ID has conflicting content, reject the input for correction rather than choosing one record."
+    },
+    {
+      "section_id": "2",
+      "heading": "Distinct payment IDs",
+      "text": "For this synthetic demo, distinct settled payment IDs with the same customer, trimmed invoice reference, currency, amount and payment date are potential duplicates. Keep every distinct ID and amount in actual cash received and invoice calculations. A potential-duplicate flag is not confirmation that either real transaction should be discarded."
+    },
+    {
+      "section_id": "3",
+      "heading": "Review boundary",
+      "text": "Send potential duplicates for human investigation using the actual transaction IDs and receipt. Do not mark a payment reversed or refund approved from this flag. This authored demo policy does not execute a refund, bank transfer, customer message or ledger update."
+    }
+  ]
+}

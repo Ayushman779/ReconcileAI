@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReconcileAI · Reconciliation workspace</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <main id="workspace">
+    <header class="topbar"><a class="brand" href="./" aria-label="ReconcileAI home"><span class="brand-mark" aria-hidden="true">r<span>↗</span></span>Reconcile<span class="brand-ai">AI</span></a><span class="connection" id="service-status" role="status">Checking service…</span></header>
+    <div class="content">
+      <h1>Reconcile invoices and payments</h1>
+      <section class="panel" id="upload" aria-labelledby="upload-title">
+        <div class="panel-heading"><h2 id="upload-title">Add your records</h2></div>
+        <form id="reconcile-form">
+          <div class="date-row"><label for="as-of-date">Reconcile through <input id="as-of-date" name="as_of_date" type="date" required></label></div>
+          <div class="upload-grid">
+            <div class="upload-card" id="card-invoices"><div class="file-icon" aria-hidden="true">▤</div><h3>Invoices</h3><p>Amounts billed to your customers</p><label class="file-picker" for="file-invoices">Choose invoice CSV<input id="file-invoices" type="file" accept=".csv,text/csv" data-kind="invoices"></label><span class="file-state" id="state-invoices">No file selected</span><div class="file-actions"><a href="./templates/invoices.csv" download>CSV template</a><button type="button" class="text-button remove-file" data-kind="invoices" disabled>Clear</button></div></div>
+            <div class="upload-card" id="card-payments"><div class="file-icon" aria-hidden="true">↙</div><h3>Payments</h3><p>Settled funds received</p><label class="file-picker" for="file-payments">Choose payment CSV<input id="file-payments" type="file" accept=".csv,text/csv" data-kind="payments"></label><span class="file-state" id="state-payments">No file selected</span><div class="file-actions"><a href="./templates/payments.csv" download>CSV template</a><button type="button" class="text-button remove-file" data-kind="payments" disabled>Clear</button></div></div>
+            <div class="upload-card" id="card-refunds"><div class="file-icon" aria-hidden="true">↗</div><h3>Refunds <span class="optional">Optional</span></h3><p>Settled refunds linked to payments</p><label class="file-picker" for="file-refunds">Choose refund CSV<input id="file-refunds" type="file" accept=".csv,text/csv" data-kind="refunds"></label><span class="file-state" id="state-refunds">No refunds added</span><div class="file-actions"><a href="./templates/refunds.csv" download>CSV template</a><button type="button" class="text-button remove-file" data-kind="refunds" disabled>Clear</button></div></div>
+          </div>
+          <p class="upload-help">CSV only. Up to 3 MB and 10,000 rows per file.</p>
+          <details id="preview" hidden><summary>Preview imported records <span id="preview-count"></span></summary><div id="preview-content"></div></details>
+          <div class="submit-row"><button id="reconcile" class="button primary" type="submit">Reconcile records</button></div>
+        </form>
+        <div id="notice" class="notice" role="alert" hidden></div>
+        <div id="progress" class="progress" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><div><strong id="progress-title">Preparing your review</strong><p id="progress-message"></p><code id="progress-id"></code></div></div>
+        <div class="recovery"><details><summary>Open a saved review</summary><div class="resume-row"><label for="execution-id">Execution ID<input id="execution-id" type="text" placeholder="exec-…" autocomplete="off" maxlength="37"></label><button id="resume" class="button secondary" type="button">Open results</button></div></details><button id="retry" class="button secondary" type="button" hidden>Retry current request</button></div>
+      </section>
+
+      <section id="results" aria-labelledby="results-title" hidden>
+        <div class="section-heading"><h2 id="results-title">Reconciliation results</h2><button id="download" class="button secondary" type="button" hidden>Download report</button></div>
+        <div id="result-content" hidden>
+          <div id="result-status" class="result-banner"></div><p class="result-meta" id="result-meta"></p>
+          <div id="totals"></div>
+          <div class="panel result-panel"><div class="panel-heading"><div><h3>Invoice breakdown</h3><p>Each balance is calculated separately. Excess does not offset another invoice.</p></div><label class="filter-label" for="invoice-filter">Show <select id="invoice-filter"><option value="ALL">All invoices</option><option value="PARTIALLY_PAID">Partially paid</option><option value="UNPAID">Unpaid</option><option value="PAID">Paid</option><option value="OVERPAID">Overpaid</option></select></label></div><div id="invoice-table"></div></div>
+          <div class="panel result-panel"><h3>Items to review</h3><div id="issues"></div></div>
+          <div class="panel result-panel" id="review-plan" hidden><h3>Suggested next steps</h3><div id="review-findings"></div></div>
+          <div class="panel result-panel"><details><summary>Payment and refund details</summary><h4>Payments</h4><div id="payment-table"></div><h4>Refunds</h4><div id="refund-table"></div></details></div>
+          <div class="panel result-panel" id="explanation-panel"><div class="panel-heading"><div><h3>Assistant’s explanation</h3><p>Review what happened and what to check next for each invoice.</p></div><span id="explanation-source" class="small-tag" hidden></span></div><div id="explanation" class="explanation"></div></div>
+          <section class="panel result-panel evaluation-panel" id="evaluation-panel" aria-labelledby="evaluation-title" hidden>
+            <div class="panel-heading"><h3 id="evaluation-title">Explanation scores</h3><button id="score-explanation" class="button secondary" type="button">Score explanation</button></div>
+            <p id="evaluation-status" class="evaluation-status" role="status" aria-live="polite"></p>
+            <a id="evaluation-setup-link" href="#evaluation-setup" hidden>Open evaluator setup instructions</a>
+            <div id="evaluation-scores" class="evaluation-scores"></div>
+            <details id="evaluation-claims" class="evaluation-claims" hidden><summary id="claim-summary">Claim assessments</summary><ul id="claim-list"></ul></details>
+          </section>
+          <section class="panel result-panel" id="question-panel" aria-labelledby="question-title" hidden>
+            <h3 id="question-title">Ask about this review</h3>
+            <form class="question-form" id="question-form">
+              <label for="review-question">Your question</label>
+              <textarea id="review-question" rows="2" maxlength="500" required placeholder="Why was a payment left unallocated?"></textarea>
+              <button class="button secondary" id="ask-question" type="submit">Ask Ollama</button>
+            </form>
+            <p id="question-status" class="evaluation-status" role="status" aria-live="polite"></p>
+            <div id="question-answers" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+      <section id="citations" aria-labelledby="citations-title" hidden><div class="section-heading"><h2 id="citations-title">Demo policy citations</h2><span class="small-tag" id="citation-count"></span></div><div id="citation-content" class="citation-grid"></div></section>
+      <details class="quick-start" id="quick-start">
+        <summary>Setup and CSV help</summary>
+        <div class="quick-start-body">
+          <p>Keep Ollama and Oracle Database running. For a fresh installation, run <code>.\scripts\Setup-IatService.ps1</code>, configure Oracle in <code>.env</code>, then run <code>.\scripts\Start-IatService.ps1</code> in PowerShell.</p>
+          <p>Use plain amounts such as <code>15000.00</code>. A CSV with just the header represents zero records.</p>
+          <p id="evaluation-setup">For explanation scoring, run <code>.\scripts\Setup-IatResponseEvaluation.ps1</code> once and keep the <code>qwen3:1.7b</code> model available in Ollama.</p>
+          <p>If PowerShell blocks scripts, run <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned</code> in that window and retry.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

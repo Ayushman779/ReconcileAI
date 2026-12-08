@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-response-evaluation/
+.runtime/
+.cache/
+.env
+.env.*
+!.env.example
+reports/
+*.egg-info/
+build/
+dist/
+private-data/

@@ -1,0 +1,6 @@
+# Versions observed in IT_SUPPORT_REPO4.zip / requirements.txt.
+# Install from the approved Oracle package feed, with no public-index fallback.
+# Compatibility remains unverified until the private SDK can be downloaded.
+iat-agent-sdk==2.6.3
+langchain-core==1.5.4
+pydantic==2.13.4

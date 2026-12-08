@@ -1,0 +1,117 @@
+{
+  "corpus_id": "reconcileai-demo-policies-v1",
+  "approval_basis": "AUTHOR_APPROVED_SYNTHETIC_DEMO_ONLY",
+  "policies": [
+    {
+      "policy_id": "PAY-001",
+      "version": "1.0",
+      "title": "Matching and outstanding balances",
+      "source_file": "source/PAY-001.md",
+      "reviewed_file": "reviewed/PAY-001.sections.json",
+      "source_sha256": "e7f8dfe509cfec0d7e44e691f5faaacba50bbd723995921a6d46b221095a37da",
+      "reviewed_sha256": "692d6dd69fa73188a094d30eb19ccdc5c1eabb3cb56da4cdd58963d04233f701",
+      "business_entity": "DEMO_ENTITY",
+      "jurisdiction": "DEMO_ONLY",
+      "currencies": [
+        "INR"
+      ],
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "approval_status": "APPROVED_FOR_DEMO",
+      "demo_only": true,
+      "topics": [
+        "MATCHING",
+        "PARTIAL_PAYMENT",
+        "UNPAID"
+      ]
+    },
+    {
+      "policy_id": "DUP-001",
+      "version": "1.0",
+      "title": "Payment replays and potential duplicates",
+      "source_file": "source/DUP-001.md",
+      "reviewed_file": "reviewed/DUP-001.sections.json",
+      "source_sha256": "7b40e492135eafa9ea9c21311a136098dbb78d099b9ded11ca6f8fbe73a8c27a",
+      "reviewed_sha256": "b5f8ce84549a68219c1be888a7bffc6f5d406f1655ca0c0e938b942d471d6918",
+      "business_entity": "DEMO_ENTITY",
+      "jurisdiction": "DEMO_ONLY",
+      "currencies": [
+        "INR"
+      ],
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "approval_status": "APPROVED_FOR_DEMO",
+      "demo_only": true,
+      "topics": [
+        "DUPLICATE_PAYMENT",
+        "DATA_QUALITY"
+      ]
+    },
+    {
+      "policy_id": "OVR-001",
+      "version": "1.0",
+      "title": "Overpayments and refund review",
+      "source_file": "source/OVR-001.md",
+      "reviewed_file": "reviewed/OVR-001.sections.json",
+      "source_sha256": "67e26b8f328383fa28df217df1097aaae5335ef43af9265d40715a58337fe3d0",
+      "reviewed_sha256": "7207a4c619739385eab60a73b82dd4c28940ea8e2cc84199b462c4d3ebb41481",
+      "business_entity": "DEMO_ENTITY",
+      "jurisdiction": "DEMO_ONLY",
+      "currencies": [
+        "INR"
+      ],
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "approval_status": "APPROVED_FOR_DEMO",
+      "demo_only": true,
+      "topics": [
+        "OVERPAYMENT",
+        "REFUND_REVIEW"
+      ]
+    },
+    {
+      "policy_id": "LATE-001",
+      "version": "1.0",
+      "title": "Payment lateness and overdue balances",
+      "source_file": "source/LATE-001.md",
+      "reviewed_file": "reviewed/LATE-001.sections.json",
+      "source_sha256": "5d7848848b7ed16b485f6b5e53bb2932abadece118a8ddaef245d77d06c5c62e",
+      "reviewed_sha256": "93ef8ee08746c29d2e1d005f47e52477c2023cb869cf4f9dd2f17f6823c317c6",
+      "business_entity": "DEMO_ENTITY",
+      "jurisdiction": "DEMO_ONLY",
+      "currencies": [
+        "INR"
+      ],
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "approval_status": "APPROVED_FOR_DEMO",
+      "demo_only": true,
+      "topics": [
+        "LATE_PAYMENT",
+        "OVERDUE_BALANCE"
+      ]
+    },
+    {
+      "policy_id": "DATA-001",
+      "version": "1.0",
+      "title": "Missing references and currency safeguards",
+      "source_file": "source/DATA-001.md",
+      "reviewed_file": "reviewed/DATA-001.sections.json",
+      "source_sha256": "39f02c3d76eba8e82ad130c7732336ac0abb2f2c9cebe0c0beeb9da7c7f91095",
+      "reviewed_sha256": "392daa0463f6fc28e56b8498cf1748bf7d521b580bfb9b4ecc5380cc67415a85",
+      "business_entity": "DEMO_ENTITY",
+      "jurisdiction": "DEMO_ONLY",
+      "currencies": [
+        "INR"
+      ],
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "approval_status": "APPROVED_FOR_DEMO",
+      "demo_only": true,
+      "topics": [
+        "DATA_QUALITY",
+        "MATCHING"
+      ]
+    }
+  ]
+}
